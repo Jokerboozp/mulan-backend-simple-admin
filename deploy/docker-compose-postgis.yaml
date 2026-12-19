@@ -1,0 +1,37 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: mulan-simple-admin-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mulan_cloud
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PWD:-123456}
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - mulan_sa_pgdata:/var/lib/postgresql/data
+      - ../sql/mulan_postgis_schema.sql:/docker-entrypoint-initdb.d/01-mulan-postgis.sql:ro
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: mulan-simple-admin-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - mulan_sa_redis:/data
+
+  emqx:
+    image: emqx/emqx:5.8
+    container_name: mulan-simple-admin-emqx
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "8083:8083"
+      - "18083:18083"
+
+volumes:
+  mulan_sa_pgdata:
+  mulan_sa_redis:
