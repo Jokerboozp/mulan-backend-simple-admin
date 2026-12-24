@@ -8,7 +8,8 @@ require (
 	github.com/casbin/casbin/v3 v3.11.0
 	github.com/duke-git/lancet/v2 v2.4.0
 	github.com/gofrs/uuid/v5 v5.5.1
-	github.com/larksuite/oapi-sdk-go/v3 v3.14.0
+	github.com/larksuite/oapi-sdk-go/v3 v3.15.0
+	github.com/lib/pq v1.12.3
 	github.com/mojocn/base64Captcha v1.3.8
 	github.com/redis/go-redis/v9 v9.24.0
 	github.com/suyuan32/simple-admin-common v1.9.0
@@ -73,7 +74,6 @@ require (
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/leodido/go-urn v1.5.0 // indirect
-	github.com/lib/pq v1.12.3 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/mattn/go-sqlite3 v1.14.49 // indirect
